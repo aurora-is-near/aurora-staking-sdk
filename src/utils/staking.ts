@@ -234,7 +234,6 @@ export const approveStaking = async (
   const tx = await auroraToken.approve(
     networkConfig.stakingContractAddress,
     ethers.constants.MaxUint256,
-    { gasPrice: 0 },
   );
 
   logger.debug(tx);
@@ -252,7 +251,7 @@ export const stake = async (
     provider.getSigner(),
   );
 
-  const tx = await staking.stake(amount, { gasPrice: 0 });
+  const tx = await staking.stake(amount);
 
   logger.debug(tx);
   await tx.wait();
@@ -269,7 +268,7 @@ export const unstake = async (
     provider.getSigner(),
   );
 
-  const tx = await staking.unstake(amount, { gasPrice: 0 });
+  const tx = await staking.unstake(amount);
 
   logger.debug(tx);
   await tx.wait();
@@ -285,7 +284,7 @@ export const unstakeAll = async (
     provider.getSigner(),
   );
 
-  const tx = await staking.unstakeAll({ gasPrice: 0 });
+  const tx = await staking.unstakeAll();
 
   logger.debug(tx);
   await tx.wait();
@@ -302,7 +301,7 @@ export const withdraw = async (
     provider.getSigner(),
   );
 
-  const tx = await staking.withdraw(streamId, { gasPrice: 0 });
+  const tx = await staking.withdraw(streamId);
 
   logger.debug(tx);
   await tx.wait();
@@ -318,7 +317,7 @@ export const withdrawAll = async (
     provider.getSigner(),
   );
 
-  const tx = await staking.withdrawAll({ gasPrice: 0 });
+  const tx = await staking.withdrawAll();
 
   logger.debug(tx);
   await tx.wait();
@@ -335,7 +334,7 @@ export const claim = async (
     provider.getSigner(),
   );
 
-  const tx = await staking.moveRewardsToPending(streamId, { gasPrice: 0 });
+  const tx = await staking.moveRewardsToPending(streamId);
 
   logger.debug(tx);
   await tx.wait();
@@ -351,7 +350,7 @@ export const claimAll = async (
     provider.getSigner(),
   );
 
-  const tx = await staking.moveAllRewardsToPending({ gasPrice: 0 });
+  const tx = await staking.moveAllRewardsToPending();
 
   logger.debug(tx);
   await tx.wait();
